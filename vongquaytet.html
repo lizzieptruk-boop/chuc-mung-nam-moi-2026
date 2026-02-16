@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vòng Quay Tết Bính Ngọ 2026</title>
+<style>
+body {
+background: radial-gradient(circle, #cc0000 0%, #660000 100%);
+margin: 0;
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+overflow: hidden;
+}
+.tet-container { position: relative; text-align: center; width: 100%; }
+.blossom-top {
+position: absolute;
+top: -160px; left: 0; width: 100%; height: 320px;
+background: url('') no-repeat top center;
+background-size: contain;
+pointer-events: none;
+}
+.coin {
+position: absolute;
+width: 55px; height: 55px;
+background: url('') no-repeat;
+background-size: contain;
+animation: float 4s ease-in-out infinite;
+}
+.coin-1 { top: 20%; left: 15%; }
+.coin-2 { top: 10%; right: 15%; animation-delay: 1s; }
+.coin-3 { bottom: 10%; left: 20%; animation-delay: 2s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.main-title {
+color: #ffcc00; font-size: 3rem; text-shadow: 2px 4px 15px rgba(0,0,0,0.6); margin-bottom: 25px;
+}
+.wheel-outer {
+display: inline-block; padding: 12px; background: #ffd700; border-radius: 50%;
+box-shadow: 0 0 40px rgba(255, 204, 0, 0.4); border: 5px solid #b38f00; position: relative;
+}
+.pointer {
+position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+font-size: 50px; color: #ffd700; z-index: 10; text-shadow: 0 2px 5px #000;
+}
+#spin-btn {
+display: block; margin: 35px auto;
+background: linear-gradient(180deg, #ff4d4d 0%, #b30000 100%);
+color: white; border: 3px solid #ffcc00; padding: 15px 55px;
+font-size: 26px; font-weight: bold; border-radius: 50px; cursor: pointer;
+}
+.popup {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 100;
+}
+.hidden { display: none !important; }
+.popup-content {
+background: #800000; border: 5px solid #ffcc00; padding: 40px;
+border-radius: 25px; color: #ffcc00; max-width: 450px; text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="tet-container">
+<div class="blossom-top"></div>
+<div class="coin coin-1"></div>
+<div class="coin coin-2"></div>
+<div class="coin coin-3"></div>
+<h1 class="main-title">CUNG CHÚC XUÂN BÍNH NGỌ 2026</h1>
+<div class="wheel-outer">
+<div class="pointer">▼</div>
+<canvas id="wheel" width="500" height="500"></canvas>
+</div>
+<button id="spin-btn">QUAY NGAY</button>
+<div id="result-popup" class="popup hidden">
+<div class="popup-content">
+<h2>Chúc Mừng Năm Mới!</h2>
+<p id="wish-text"></p>
+<button onclick="document.getElementById('result-popup').classList.add('hidden')">QUAY TIẾP</button>
+</div>
+</div>
+</div>
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const wishes = [
+"Chúc năm mới an khang, tâm sáng – trí vững – đường dài thênh thang, việc gì cũng hanh thông",
+"Năm mới chúc gia đình luôn bình an, nhà cửa ấm êm, tài lộc gõ cửa mỗi ngày",
+"Chúc một năm đủ sức khỏe để sống trọn, đủ bình an để an lòng và đủ thành công để tự hào",
+"Mong năm mới mang đến nhiều cơ hội mới, quyết định đúng đắn và những bước tiến vững vàng",
+"Chúc mọi dự định ấp ủ đều nảy mầm, mọi cố gắng đều được đền đáp xứng đáng",
+"Năm mới vạn sự như ý, tâm thế an nhiên, sự nghiệp thăng hoa, gia đạo thuận hòa",
+"Chúc mỗi ngày trong năm đều có niềm vui nhỏ, may mắn lớn và những người tử tế bên cạnh",
+"Mong năm mới nhẹ lòng với chuyện cũ, mạnh mẽ cho chặng đường mới và rực rỡ theo cách riêng của bạn",
+"Chúc khởi đầu thuận lợi, giữa năm rực rỡ, cuối năm viên mãn",
+"Năm mới kính chúc sức khỏe dồi dào, tinh thần vững vàng, tiền vào như nước và cuộc sống ngày càng thăng hoa"
+];
+const colors = ["#b30000", "#d4af37", "#b30000", "#d4af37", "#b30000", "#d4af37", "#b30000", "#d4af37", "#b30000", "#d4af37"];
+let currentRotation = 0;
+function drawWheel() {
+const sliceAngle = (2 * Math.PI) / 10;
+for (let i = 0; i < 10; i++) {
+ctx.beginPath(); ctx.fillStyle = colors[i]; ctx.moveTo(250, 250);
+ctx.arc(250, 250, 250, i * sliceAngle, (i + 1) * sliceAngle); ctx.fill();
+ctx.save(); ctx.translate(250, 250); ctx.rotate(i * sliceAngle + sliceAngle / 2);
+ctx.fillStyle = colors[i] === "#d4af37" ? "#800000" : "#ffffff";
+ctx.font = "bold 35px Arial"; ctx.textAlign = "center"; ctx.fillText(i + 1, 180, 15); ctx.restore();
+}
+}
+document.getElementById("spin-btn").onclick = () => {
+const randomSpin = Math.floor(Math.random() * 3600) + 2500;
+currentRotation += randomSpin;
+canvas.style.transition = "transform 4s cubic-bezier(0.15, 0, 0.15, 1)";
+canvas.style.transform = rotate(${currentRotation}deg);
+setTimeout(() => {
+const index = Math.floor(((360 - (currentRotation % 360) + 270) % 360) / 36);
+document.getElementById("wish-text").innerText = wishes[index];
+document.getElementById("result-popup").classList.remove("hidden");
+}, 4000);
+};
+drawWheel();
+</script>
+</body>
+</html>
